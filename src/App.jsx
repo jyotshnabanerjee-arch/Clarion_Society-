@@ -116,11 +116,37 @@ function SpotTheTrap() {
   </section>
 }
 
+function CaseFileFramework() {
+  const sections = [
+    { number: '01', title: 'Background & context', detail: 'Set out the relevant events, parties and procedural history. Separate established facts from disputed claims.' },
+    { number: '02', title: 'Legal issues', detail: 'Frame the precise questions the court was asked to decide. Keep each issue focused and neutral.' },
+    { number: '03', title: 'Arguments', detail: 'Summarise the main submissions from each side fairly, using sources rather than assumptions.' },
+    { number: '04', title: 'Court’s reasoning', detail: 'Explain the legal principles applied and how the court connected them to the facts.' },
+    { number: '05', title: 'Decision & outcome', detail: 'Record what the court decided, the order made and any relevant procedural result.' },
+    { number: '06', title: 'Why it matters', detail: 'Explain the decision’s significance and limits without overstating its wider effect.' }
+  ]
+  const [expanded, setExpanded] = useState('01')
+  return <section className="case-framework">
+    <div className="case-framework-heading">
+      <div><div className="eyebrow dark"><span className="section-index">THE CLARION METHOD</span> A CONSISTENT READING FRAMEWORK</div><h2>Inside a <em>case file.</em></h2><p>Every published case analysis will use a clear structure, so readers can follow the facts, identify the legal questions and understand the reasoning.</p></div>
+      <div className="case-framework-stamp"><Scale size={24}/><span>READ<br/>ANALYSE<br/>UNDERSTAND</span></div>
+    </div>
+    <div className="case-steps">
+      {sections.map((item)=><button className={expanded===item.number?'case-step expanded':'case-step'} key={item.number} onClick={()=>setExpanded(expanded===item.number?'':item.number)} aria-expanded={expanded===item.number}>
+        <span className="case-step-number">{item.number}</span><span className="case-step-title">{item.title}</span><span className="case-step-toggle">{expanded===item.number?'−':'+'}</span>
+        {expanded===item.number && <span className="case-step-detail">{item.detail}</span>}
+      </button>)}
+    </div>
+    <div className="case-library-empty"><div className="empty-icon"><Layers3 size={22}/></div><div><b>No case files published yet</b><p>When researched case files are ready, they will appear here with their sources and full analysis. We won’t present fictional cases as real judgments.</p></div><span className="empty-status">LIBRARY IN DEVELOPMENT</span></div>
+    <p className="exercise-disclaimer">Educational resource only. Case summaries are intended for learning and are not legal advice.</p>
+  </section>
+}
+
 function Interior({page,go}) {
   const data=pageContent[page]||pageContent.discover
   return <main className="interior">
     <section className="interior-hero"><div className="interior-orb"/><div className="eyebrow"><span className="status-dot"/>{data.kicker}</div><div className="interior-title-row"><div><div className="page-number">{data.num} / 07</div><h1>{data.title}<br/><em>{data.emphasis}</em></h1></div><p>{data.intro}</p></div><div className="interior-rule"><span/><span>CLARION LEGAL SOCIETY</span><span/></div></section>
-    <section className="interior-body"><div className="eyebrow dark"><span className="section-index">EXPLORE</span> WHAT YOU'LL FIND</div>{page==='practice' && <SpotTheTrap/>}<div className="interior-grid">{data.blocks.map(([title,desc],i)=><article className="interior-card" key={title}><span>0{i+1}</span><ArrowUpRight size={18}/><h2>{title}</h2><p>{desc}</p></article>)}</div><div className="note-panel"><Sparkles size={18}/><p><b>Content is being developed.</b><br/>This space will grow with carefully researched and reviewed student contributions. No placeholder articles or fictional case studies are presented as real material.</p></div><button className="back-link" onClick={()=>go('home')}><ArrowRight size={16}/> Back to the Clarion homepage</button></section>
+    <section className="interior-body"><div className="eyebrow dark"><span className="section-index">EXPLORE</span> WHAT YOU'LL FIND</div>{page==='practice' && <SpotTheTrap/>}{page==='cases' && <CaseFileFramework/>}<div className="interior-grid">{data.blocks.map(([title,desc],i)=><article className="interior-card" key={title}><span>0{i+1}</span><ArrowUpRight size={18}/><h2>{title}</h2><p>{desc}</p></article>)}</div><div className="note-panel"><Sparkles size={18}/><p><b>Content is being developed.</b><br/>This space will grow with carefully researched and reviewed student contributions. No placeholder articles or fictional case studies are presented as real material.</p></div><button className="back-link" onClick={()=>go('home')}><ArrowRight size={16}/> Back to the Clarion homepage</button></section>
   </main>
 }
 
