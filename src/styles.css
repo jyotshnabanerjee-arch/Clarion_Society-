@@ -107,3 +107,30 @@
 .guide-lesson-actions button{display:flex;align-items:center;gap:9px;border:0;background:none;color:var(--blue);font-size:10px;font-weight:700;white-space:nowrap}
 @media(max-width:780px){.guide-intro-row{display:block}.guide-progress{margin-top:22px;width:100%}.guide-workspace{grid-template-columns:1fr}.guide-modules{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-module{grid-template-columns:24px 1fr;gap:8px;padding:12px 10px}.guide-module>svg{display:none}}
 @media(max-width:520px){.guide-modules{grid-template-columns:1fr}.guide-module{grid-template-columns:29px 1fr 17px}.guide-module>svg{display:block}.guide-module-heading{padding:21px 18px}.guide-lesson-list{padding:5px 13px}.guide-lesson{grid-template-columns:28px 1fr auto;gap:7px;padding:15px 4px}.guide-lesson-name{font-size:12px}.guide-lesson-detail{grid-column:2/4}.guide-lesson-actions{align-items:flex-start;flex-direction:column;padding:14px 17px}}
+
+
+/* Clarion Journal publication library */
+.journal-library{margin:52px 0 42px}
+.journal-tools{padding:22px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.journal-search{height:52px;display:flex;align-items:center;gap:13px;padding:0 16px;border:1px solid #dce4ef;border-radius:7px;background:#fbfcfe;color:#8291a7}
+.journal-search:focus-within{border-color:#8ea0f5;box-shadow:0 0 0 3px rgba(66,99,235,.08)}
+.journal-search input{width:100%;height:100%;border:0;outline:0;background:transparent;color:var(--ink);font:12px 'DM Sans',sans-serif}
+.journal-search input::placeholder{color:#91a0b4}
+.journal-search button{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:5px;background:#edf1f7;color:#64748b}
+.journal-filter-label{display:flex;justify-content:space-between;gap:15px;margin:22px 0 11px;color:#8190a4;font:8px 'IBM Plex Mono',monospace;letter-spacing:1px}
+.journal-filters{display:flex;flex-wrap:wrap;gap:8px}
+.journal-filter{padding:9px 12px;border:1px solid #dce4ef;border-radius:5px;background:#fff;color:#65758c;font-size:10px;font-weight:600;transition:background .2s,border-color .2s,color .2s}
+.journal-filter:hover,.journal-filter.active{border-color:#a8b7ff;background:#f0f3ff;color:#3652ca}
+.journal-empty{min-height:300px;margin-top:17px;padding:45px 25px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px dashed #b9c7dc;border-radius:10px;background:linear-gradient(145deg,#fff,#f7f9fc)}
+.journal-empty-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:12px;background:#edf1ff;color:var(--blue);margin-bottom:21px}
+.journal-empty-kicker{font:8px 'IBM Plex Mono',monospace;letter-spacing:1.2px;color:#71809a}
+.journal-empty h2{font:600 clamp(25px,3vw,34px) 'Space Grotesk',sans-serif;letter-spacing:-1px;color:var(--ink);margin:12px 0 8px}
+.journal-empty>p{max-width:500px;margin:0;color:#6b7a90;font-size:12px;line-height:1.8}
+.journal-empty-status{display:flex;align-items:center;gap:8px;margin-top:22px;color:#8190a4;font:8px 'IBM Plex Mono',monospace;letter-spacing:.8px}
+.journal-empty-status i{width:6px;height:6px;border-radius:50%;background:#9aa8ba}
+.journal-clear{display:flex;align-items:center;gap:9px;margin-top:19px;padding:9px 0;border:0;background:none;color:var(--blue);font-size:11px;font-weight:700}
+.journal-editorial-note{display:flex;align-items:flex-start;gap:13px;margin-top:17px;padding:17px 19px;border:1px solid #dce4ef;border-radius:8px;background:#eaf0f8;color:#53647c}
+.journal-editorial-note>svg{flex:none;margin-top:3px;color:var(--blue)}
+.journal-editorial-note p{margin:0;font-size:11px;line-height:1.75}
+.journal-editorial-note b{color:var(--ink)}
+@media(max-width:600px){.journal-tools{padding:15px}.journal-search{height:48px;padding:0 12px}.journal-filter-label{font-size:7px}.journal-filters{gap:6px}.journal-filter{font-size:9px;padding:8px 9px}.journal-empty{min-height:270px;padding:35px 18px}.journal-editorial-note{padding:15px}}
