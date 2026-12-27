@@ -95,11 +95,32 @@ const pageContent = {
   about:{num:'07',kicker:'ABOUT CLARION',title:'A space to think.',emphasis:'A reason to act.',intro:'Clarion Legal Society is a youth-led legal research and awareness organisation built around curiosity, clarity and integrity.',blocks:[['Our purpose','Make legal understanding more approachable and encourage thoughtful engagement with the world.'],['Our approach','Combine accessible learning, careful research, practical exercises and student collaboration.'],['Our values','Intellectual honesty, evidence-led thinking, respect and clarity.']]}
 }
 
+function SpotTheTrap() {
+  const [choice, setChoice] = useState('')
+  const [revealed, setRevealed] = useState(false)
+  const options = [
+    ['A', 'The provider may change any term at any time without notice.'],
+    ['B', 'The agreement starts on the date both parties sign it.'],
+    ['C', 'Either party may ask for a written copy of the agreement.']
+  ]
+  return <section className="practice-exercise">
+    <div className="exercise-heading"><div><div className="eyebrow dark"><span className="section-index">PRACTICE 01</span> CONTRACT REDLINING</div><h2>Spot the <em>trap.</em></h2><p>Read each clause carefully. Which one creates the clearest concern about fairness and predictability?</p></div><span className="exercise-label">BEGINNER · 2 MIN</span></div>
+    <div className="exercise-panel">
+      <div className="exercise-panel-top"><span>SCENARIO / SERVICE AGREEMENT</span><span>01 — 03</span></div>
+      <p className="exercise-instruction">Select the clause you would want to question before agreeing.</p>
+      <div className="clause-list">{options.map(([id,copy])=><button key={id} className={choice===id?'clause-option selected':'clause-option'} onClick={()=>{setChoice(id);setRevealed(false)}}><span>{id}</span><p>{copy}</p><i>{choice===id?'SELECTED':'SELECT'}</i></button>)}</div>
+      <div className="exercise-actions"><button className="button-primary" disabled={!choice} onClick={()=>setRevealed(true)}>Check my reasoning <ArrowUpRight size={16}/></button><button className="exercise-reset" onClick={()=>{setChoice('');setRevealed(false)}}>Reset exercise</button></div>
+      {revealed && <div className={choice==='A'?'exercise-feedback correct':'exercise-feedback'}><b>{choice==='A'?'Good catch.':'Take another look.'}</b><p>{choice==='A'?'Clause A gives one party broad power to change the agreement without warning or agreement from the other party. That creates uncertainty. A careful reader would ask what changes are allowed, how notice is given and whether both parties must agree.':'The strongest concern is clause A. Look for language that gives one party broad discretion while leaving the other party without notice, a clear process or a meaningful choice.'}</p><small>SKILL NOTE · IDENTIFYING ONE-SIDED TERMS</small></div>}
+    </div>
+    <p className="exercise-disclaimer">Learning exercise only. This is a simplified fictional example, not legal advice or a substitute for reviewing an actual agreement.</p>
+  </section>
+}
+
 function Interior({page,go}) {
   const data=pageContent[page]||pageContent.discover
   return <main className="interior">
     <section className="interior-hero"><div className="interior-orb"/><div className="eyebrow"><span className="status-dot"/>{data.kicker}</div><div className="interior-title-row"><div><div className="page-number">{data.num} / 07</div><h1>{data.title}<br/><em>{data.emphasis}</em></h1></div><p>{data.intro}</p></div><div className="interior-rule"><span/><span>CLARION LEGAL SOCIETY</span><span/></div></section>
-    <section className="interior-body"><div className="eyebrow dark"><span className="section-index">EXPLORE</span> WHAT YOU'LL FIND</div><div className="interior-grid">{data.blocks.map(([title,desc],i)=><article className="interior-card" key={title}><span>0{i+1}</span><ArrowUpRight size={18}/><h2>{title}</h2><p>{desc}</p></article>)}</div><div className="note-panel"><Sparkles size={18}/><p><b>Content is being developed.</b><br/>This space will grow with carefully researched and reviewed student contributions. No placeholder articles or fictional case studies are presented as real material.</p></div><button className="back-link" onClick={()=>go('home')}><ArrowRight size={16}/> Back to the Clarion homepage</button></section>
+    <section className="interior-body"><div className="eyebrow dark"><span className="section-index">EXPLORE</span> WHAT YOU'LL FIND</div>{page==='practice' && <SpotTheTrap/>}<div className="interior-grid">{data.blocks.map(([title,desc],i)=><article className="interior-card" key={title}><span>0{i+1}</span><ArrowUpRight size={18}/><h2>{title}</h2><p>{desc}</p></article>)}</div><div className="note-panel"><Sparkles size={18}/><p><b>Content is being developed.</b><br/>This space will grow with carefully researched and reviewed student contributions. No placeholder articles or fictional case studies are presented as real material.</p></div><button className="back-link" onClick={()=>go('home')}><ArrowRight size={16}/> Back to the Clarion homepage</button></section>
   </main>
 }
 
