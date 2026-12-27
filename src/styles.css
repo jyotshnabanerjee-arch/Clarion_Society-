@@ -62,3 +62,48 @@
 .case-library-empty p{font-size:11px;line-height:1.7;color:#6b7a90;margin:5px 0 0;max-width:560px}
 .empty-status{font:8px 'IBM Plex Mono',monospace;letter-spacing:.8px;color:#71809a;text-align:right}
 @media(max-width:600px){.case-framework-heading{align-items:flex-start}.case-framework-stamp{width:76px;height:76px}.case-framework-stamp svg{width:18px}.case-step{grid-template-columns:35px 1fr 22px;padding:17px 9px}.case-step-title{font-size:14px}.case-step-detail{grid-column:2/4}.case-library-empty{align-items:flex-start;flex-wrap:wrap;padding:17px}.empty-status{width:100%;text-align:left;margin-left:64px}}
+
+
+/* Juris Guide learning path */
+.juris-guide{margin:52px 0 42px}
+.guide-intro-row{display:flex;align-items:flex-end;justify-content:space-between;gap:35px;margin-bottom:28px}
+.guide-intro-row h2{font:600 clamp(36px,4.5vw,54px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-2.3px;color:var(--ink);margin:16px 0 12px}
+.guide-intro-row h2 em{font-style:normal;color:var(--blue)}
+.guide-intro-row>div:first-child>p{max-width:610px;color:#6b7a90;font-size:13px;line-height:1.8;margin:0}
+.guide-progress{width:210px;flex:none;padding:17px 18px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.guide-progress>span,.guide-progress>small{display:block;font:8px 'IBM Plex Mono',monospace;letter-spacing:.8px;color:#77869b}
+.guide-progress>b{display:block;font:600 28px 'Space Grotesk',sans-serif;color:var(--ink);margin:8px 0}
+.guide-progress>b small{font:11px 'IBM Plex Mono',monospace;color:#8291a7}
+.guide-progress-track{height:5px;border-radius:10px;background:#e9eef6;overflow:hidden;margin:9px 0}
+.guide-progress-track i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:10px;transition:width .25s}
+.guide-progress>small{font:9px 'DM Sans',sans-serif;letter-spacing:0}
+.guide-workspace{display:grid;grid-template-columns:270px 1fr;gap:16px;align-items:start}
+.guide-modules{display:grid;gap:8px}
+.guide-module{display:grid;grid-template-columns:29px 1fr 17px;align-items:center;gap:11px;padding:15px 13px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);text-align:left;transition:border-color .2s,background .2s}
+.guide-module>span{font:10px 'IBM Plex Mono',monospace;color:#8796aa}
+.guide-module b{display:block;font:600 12px 'Space Grotesk',sans-serif}
+.guide-module small{display:block;font:8px 'IBM Plex Mono',monospace;letter-spacing:.5px;color:#8291a7;margin-top:5px}
+.guide-module>svg{color:#91a0b4}
+.guide-module.active,.guide-module:hover{border-color:#9eafff;background:#f1f4ff}
+.guide-module.active>span,.guide-module.active>svg{color:var(--blue)}
+.guide-learning-panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.guide-module-heading{padding:25px 26px 21px;background:linear-gradient(120deg,#17263b,#203b60);color:#fff}
+.guide-module-heading>span{font:9px 'IBM Plex Mono',monospace;letter-spacing:1px;color:#8fe0e8}
+.guide-module-heading h3{font:600 25px 'Space Grotesk',sans-serif;margin:11px 0 7px}
+.guide-module-heading p{font-size:12px;line-height:1.7;color:#bdc9d9;margin:0;max-width:620px}
+.guide-lesson-list{padding:8px 22px}
+.guide-lesson{width:100%;display:grid;grid-template-columns:35px 1fr auto;align-items:center;gap:11px;padding:17px 7px;border:0;border-bottom:1px solid #e8edf4;background:#fff;color:var(--ink);text-align:left}
+.guide-lesson:last-child{border-bottom:0}
+.guide-lesson-number{font:10px 'IBM Plex Mono',monospace;color:var(--blue)}
+.guide-lesson-name{font:600 13px 'Space Grotesk',sans-serif}
+.guide-lesson-state{font:8px 'IBM Plex Mono',monospace;letter-spacing:.6px;color:#8291a7}
+.guide-lesson.active .guide-lesson-name{color:var(--blue)}
+.guide-lesson-state.done{color:#27805c}
+.guide-lesson-detail{grid-column:2/4;display:grid;gap:14px;padding:2px 8px 5px 0;color:#66768c;font-size:12px;line-height:1.8}
+.guide-question{display:grid;gap:5px;padding:12px 14px;background:#f1f4fa;border-left:3px solid var(--cyan);color:#42536b}
+.guide-question b{font:8px 'IBM Plex Mono',monospace;letter-spacing:.9px;color:var(--blue)}
+.guide-lesson-actions{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 24px;background:#f7f9fc;border-top:1px solid #e8edf4}
+.guide-lesson-actions>span{font-size:10px;color:#7a899d}
+.guide-lesson-actions button{display:flex;align-items:center;gap:9px;border:0;background:none;color:var(--blue);font-size:10px;font-weight:700;white-space:nowrap}
+@media(max-width:780px){.guide-intro-row{display:block}.guide-progress{margin-top:22px;width:100%}.guide-workspace{grid-template-columns:1fr}.guide-modules{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-module{grid-template-columns:24px 1fr;gap:8px;padding:12px 10px}.guide-module>svg{display:none}}
+@media(max-width:520px){.guide-modules{grid-template-columns:1fr}.guide-module{grid-template-columns:29px 1fr 17px}.guide-module>svg{display:block}.guide-module-heading{padding:21px 18px}.guide-lesson-list{padding:5px 13px}.guide-lesson{grid-template-columns:28px 1fr auto;gap:7px;padding:15px 4px}.guide-lesson-name{font-size:12px}.guide-lesson-detail{grid-column:2/4}.guide-lesson-actions{align-items:flex-start;flex-direction:column;padding:14px 17px}}
