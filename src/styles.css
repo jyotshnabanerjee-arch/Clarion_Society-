@@ -11,3 +11,31 @@
 @media(max-width:780px){.site-header{height:70px}.header-inner{padding:0 22px}.desktop-nav,.header-cta{display:none}.mobile-menu{display:grid;place-items:center;margin-left:auto;border:1px solid var(--line);background:white;color:var(--ink);width:39px;height:39px;border-radius:7px}.mobile-nav{display:flex;position:absolute;top:70px;left:0;right:0;padding:13px 22px 20px;background:white;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(16,24,39,.1);flex-direction:column}.mobile-nav button{display:flex;justify-content:space-between;align-items:center;border:0;border-bottom:1px solid #edf1f6;background:white;padding:14px 2px;color:#34445c;text-align:left;font-size:13px}.hero{padding:55px 24px 0}.hero-inner{grid-template-columns:1fr;gap:0}.hero-copy{padding:10px 0 0}.hero h1{font-size:clamp(50px,10vw,72px);letter-spacing:-3px}.hero-lede{font-size:14px}.hero-footnote{margin-top:35px}.hero-art{height:390px;max-width:560px;width:100%;margin:0 auto}.signal-row{padding:25px 24px;display:grid;grid-template-columns:1fr 1fr;gap:22px}.signal-row>button{grid-column:1/-1}.section{padding:75px 24px}.section-heading{display:block}.section-heading>p{margin-top:20px}.offer-grid{grid-template-columns:repeat(2,1fr)}.manifesto{grid-template-columns:1fr;gap:30px;padding:70px 24px}.manifesto-mark{margin-bottom:0}.principle-grid{gap:15px}.closing-cta{padding:70px 24px}.interior-hero{padding:70px 24px 35px}.interior-title-row{display:block;margin:35px auto 45px}.interior-title-row>p{margin-top:23px}.interior-body{padding:60px 24px 75px}.interior-grid{grid-template-columns:1fr 1fr}.footer{padding:45px 24px 0}.footer-links{gap:45px}}
 @media(max-width:520px){.brand-word{font-size:13px}.hero{padding-top:43px}.eyebrow{font-size:8px;letter-spacing:.8px}.hero h1{font-size:clamp(43px,12.5vw,60px);letter-spacing:-2.5px}.hero-actions{gap:15px}.button-primary{padding:14px 15px}.button-quiet{font-size:11px}.hero-art{height:325px;transform:scale(.92);transform-origin:center}.orbit-one{width:285px;height:200px}.orbit-two{width:350px;height:260px}.orbit-three{width:250px;height:330px}.art-core{width:145px;height:145px}.art-node{min-width:115px;padding:10px}.art-node span{font-size:8px}.art-node b{font-size:11px}.node-two{right:-7px}.art-caption{font-size:8px}.signal-row{gap:18px}.signal{gap:8px}.signal small{font-size:9px}.section-heading h2,.closing-cta h2{font-size:43px}.offer-grid,.interior-grid{grid-template-columns:1fr}.offer-card{min-height:245px}.principle-grid{grid-template-columns:1fr;gap:20px}.principle{display:grid;grid-template-columns:25px 28px 1fr;align-items:center;column-gap:12px}.principle svg{margin:0}.principle p{grid-column:3;margin-top:5px}.closing-cta{display:block}.closing-cta .button-primary{margin-top:27px}.interior-hero h1{font-size:48px;letter-spacing:-2.7px}.footer-top{display:block}.footer-links{margin-top:35px;gap:55px}.footer-bottom{padding:18px 0;display:flex;align-items:flex-start;flex-direction:column;gap:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.practice-exercise{margin:54px 0 46px;padding:34px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 48px rgba(16,24,39,.045)}
+.exercise-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:25px;margin-bottom:27px}
+.exercise-heading h2{font:600 clamp(34px,4vw,48px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-2px;color:var(--ink);margin:15px 0 10px}
+.exercise-heading h2 em{font-style:normal;color:var(--blue)}
+.exercise-heading p{max-width:570px;color:#6b7a90;font-size:13px;line-height:1.75;margin:0}
+.exercise-label{padding:8px 10px;border-radius:5px;background:#eef2ff;color:#405bd0;font:9px 'IBM Plex Mono',monospace;letter-spacing:.8px;white-space:nowrap}
+.exercise-panel{border:1px solid #dce4ef;border-radius:9px;overflow:hidden}
+.exercise-panel-top{display:flex;justify-content:space-between;padding:14px 18px;background:#17263b;color:#aebdd2;font:9px 'IBM Plex Mono',monospace;letter-spacing:1px}
+.exercise-instruction{margin:0;padding:21px 20px 8px;color:#34445c;font-size:13px;font-weight:600}
+.clause-list{display:grid;gap:9px;padding:12px 20px 20px}
+.clause-option{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:13px;text-align:left;padding:14px;border:1px solid #e0e7f0;border-radius:7px;background:#fbfcfe;color:var(--ink);transition:border-color .2s,background .2s}
+.clause-option:hover,.clause-option.selected{border-color:#8194f4;background:#f2f4ff}
+.clause-option>span{display:grid;place-items:center;width:29px;height:29px;border-radius:6px;background:#eaf0f8;color:#405bd0;font:11px 'IBM Plex Mono',monospace}
+.clause-option p{font-size:12px;line-height:1.6;margin:0;color:#394a62}
+.clause-option i{font:8px 'IBM Plex Mono',monospace;color:#75849b;font-style:normal;letter-spacing:.6px}
+.clause-option.selected i{color:#405bd0}
+.exercise-actions{display:flex;align-items:center;gap:18px;padding:0 20px 20px}
+.exercise-actions .button-primary{padding:12px 15px;font-size:11px}
+.exercise-actions .button-primary:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.exercise-reset{border:0;background:none;color:#64748b;font-size:11px;font-weight:600}
+.exercise-feedback{margin:0 20px 20px;padding:17px 19px;border-radius:7px;background:#fff6e8;border:1px solid #f2dfbd;color:#74521b}
+.exercise-feedback.correct{background:#eaf8f1;border-color:#c9ead9;color:#205b42}
+.exercise-feedback b{font:600 14px 'Space Grotesk',sans-serif}
+.exercise-feedback p{font-size:12px;line-height:1.75;margin:7px 0 10px}
+.exercise-feedback small{font:8px 'IBM Plex Mono',monospace;letter-spacing:.8px;opacity:.8}
+.exercise-disclaimer{font-size:10px;line-height:1.6;color:#8190a4;margin:14px 2px 0}
+@media(max-width:600px){.practice-exercise{padding:20px 15px;margin:38px 0}.exercise-heading{display:block}.exercise-label{display:inline-block;margin-top:15px}.clause-option{grid-template-columns:30px 1fr}.clause-option i{grid-column:2}.exercise-actions{padding:0 14px 16px;flex-wrap:wrap}.clause-list{padding:12px 14px 16px}.exercise-instruction{padding:18px 14px 8px}}
