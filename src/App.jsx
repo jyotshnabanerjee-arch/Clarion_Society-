@@ -223,11 +223,41 @@ function CaseFileFramework() {
   </section>
 }
 
+
+const journalCategories = ['All writing', 'Legal explainers', 'Case commentary', 'Research & policy', 'Student perspectives']
+
+function ClarionJournal() {
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState('All writing')
+  const hasQuery = query.trim().length > 0
+  return <section className="journal-library" aria-label="Journal publication library">
+    <div className="journal-tools">
+      <label className="journal-search">
+        <Search size={18}/>
+        <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search titles, topics or keywords" aria-label="Search journal publications"/>
+        {hasQuery && <button type="button" onClick={() => setQuery('')} aria-label="Clear search"><X size={16}/></button>}
+      </label>
+      <div className="journal-filter-label"><span>FILTER BY CATEGORY</span><span>0 PUBLISHED</span></div>
+      <div className="journal-filters" role="group" aria-label="Filter publications by category">
+        {journalCategories.map(item => <button type="button" key={item} className={category === item ? 'journal-filter active' : 'journal-filter'} onClick={() => setCategory(item)} aria-pressed={category === item}>{item}</button>)}
+      </div>
+    </div>
+    <div className="journal-empty">
+      <div className="journal-empty-icon"><BookOpen size={25}/></div>
+      <span className="journal-empty-kicker">{hasQuery ? 'NO MATCHING PUBLICATIONS' : category === 'All writing' ? 'THE JOURNAL IS OPENING SOON' : category.toUpperCase()}</span>
+      <h2>{hasQuery ? 'No results yet.' : 'Good research takes time.'}</h2>
+      <p>{hasQuery ? 'There are no published articles matching that search. Try another keyword or clear the search to return to the full journal.' : 'The Clarion Journal is being prepared for carefully researched student writing. Articles will appear here once they are ready to publish.'}</p>
+      {hasQuery ? <button className="journal-clear" onClick={() => { setQuery(''); setCategory('All writing') }}>Clear search and filters <ArrowRight size={15}/></button> : <span className="journal-empty-status"><i/> NO ARTICLES PUBLISHED YET</span>}
+    </div>
+    <div className="journal-editorial-note"><ShieldCheck size={17}/><p><b>Editorial standard</b><br/>Every contribution should be original, evidence-led, clearly sourced and written for learning. Categories are ready; no sample or placeholder articles are displayed.</p></div>
+  </section>
+}
+
 function Interior({page,go}) {
   const data=pageContent[page]||pageContent.discover
   return <main className="interior">
     <section className="interior-hero"><div className="interior-orb"/><div className="eyebrow"><span className="status-dot"/>{data.kicker}</div><div className="interior-title-row"><div><div className="page-number">{data.num} / 07</div><h1>{data.title}<br/><em>{data.emphasis}</em></h1></div><p>{data.intro}</p></div><div className="interior-rule"><span/><span>CLARION LEGAL SOCIETY</span><span/></div></section>
-    <section className="interior-body"><div className="eyebrow dark"><span className="section-index">EXPLORE</span> WHAT YOU'LL FIND</div>{page==='guide' && <JurisGuide/>}{page==='practice' && <SpotTheTrap/>}{page==='cases' && <CaseFileFramework/>}<div className="interior-grid">{data.blocks.map(([title,desc],i)=><article className="interior-card" key={title}><span>0{i+1}</span><ArrowUpRight size={18}/><h2>{title}</h2><p>{desc}</p></article>)}</div><div className="note-panel"><Sparkles size={18}/><p><b>Content is being developed.</b><br/>This space will grow with carefully researched and reviewed student contributions. No placeholder articles or fictional case studies are presented as real material.</p></div><button className="back-link" onClick={()=>go('home')}><ArrowRight size={16}/> Back to the Clarion homepage</button></section>
+    <section className="interior-body"><div className="eyebrow dark"><span className="section-index">EXPLORE</span> WHAT YOU'LL FIND</div>{page==='journal' && <ClarionJournal/>}{page==='guide' && <JurisGuide/>}{page==='practice' && <SpotTheTrap/>}{page==='cases' && <CaseFileFramework/>}<div className="interior-grid">{data.blocks.map(([title,desc],i)=><article className="interior-card" key={title}><span>0{i+1}</span><ArrowUpRight size={18}/><h2>{title}</h2><p>{desc}</p></article>)}</div><div className="note-panel"><Sparkles size={18}/><p><b>Content is being developed.</b><br/>This space will grow with carefully researched and reviewed student contributions. No placeholder articles or fictional case studies are presented as real material.</p></div><button className="back-link" onClick={()=>go('home')}><ArrowRight size={16}/> Back to the Clarion homepage</button></section>
   </main>
 }
 
