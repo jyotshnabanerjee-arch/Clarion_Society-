@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Scale, Menu, X, BookOpen,
   Compass, Network, FileText, Gavel, Lightbulb, Search, ShieldCheck,
@@ -154,8 +154,36 @@ function Footer({go}) {
   return <footer className="footer"><div className="footer-top"><div><Brand onClick={()=>go('home')}/><p>A youth-led space for legal research,<br/>awareness and thoughtful action.</p></div><div className="footer-links"><div><b>EXPLORE</b>{navItems.slice(0,4).map(([label,id])=><button key={id} onClick={()=>go(id)}>{label}</button>)}</div><div><b>CLARION</b>{navItems.slice(4).map(([label,id])=><button key={id} onClick={()=>go(id)}>{label}</button>)}</div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} CLARION LEGAL SOCIETY</span><span>CLARITY IN THOUGHT. INTEGRITY IN JUSTICE.</span><span>EDUCATIONAL RESOURCE · NOT LEGAL ADVICE</span></div></footer>
 }
 
+function readPageFromHash() {
+  const candidate = window.location.hash.replace(/^#\/?/, '')
+  return ['home', ...navItems.map(([, id]) => id)].includes(candidate) ? candidate : 'home'
+}
+
 export default function App() {
-  const [page,setPage]=useState('home')
-  const go=(id)=>{setPage(id);window.scrollTo({top:0,behavior:'smooth'})}
-  return <div className="app"><Header page={page} go={go}/>{page==='home'?<Home go={go}/>:<Interior page={page} go={go}/>}<Footer go={go}/></div>
+  const [page, setPage] = useState(() => readPageFromHash())
+
+  useEffect(() => {
+    const syncPage = () => setPage(readPageFromHash())
+    window.addEventListener('popstate', syncPage)
+    window.addEventListener('hashchange', syncPage)
+    return () => {
+      window.removeEventListener('popstate', syncPage)
+      window.removeEventListener('hashchange', syncPage)
+    }
+  }, [])
+
+  const go = (id) => {
+    const nextPage = ['home', ...navItems.map(([, key]) => key)].includes(id) ? id : 'home'
+    if (nextPage !== page) {
+      window.history.pushState({ page: nextPage }, '', nextPage === 'home' ? window.location.pathname : `#${nextPage}`)
+      setPage(nextPage)
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  return <div className="app">
+    <Header page={page} go={go}/>
+    {page === 'home' ? <Home go={go}/> : <Interior page={page} go={go}/>}
+    <Footer go={go}/>
+  </div>
 }
