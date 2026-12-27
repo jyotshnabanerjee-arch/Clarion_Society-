@@ -1,0 +1,114 @@
+import { useState } from 'react'
+import {
+  ArrowDown, ArrowRight, ArrowUpRight, Scale, Menu, X, BookOpen,
+  Compass, Network, FileText, Gavel, Lightbulb, Search, ShieldCheck,
+  ChevronRight, Sparkles, Globe2, Layers3, MessageSquareText
+} from 'lucide-react'
+
+const navItems = [
+  ['Discover', 'discover'], ['Journal', 'journal'], ['Juris Guide', 'guide'],
+  ['Practice Lab', 'practice'], ['Case Files', 'cases'], ['Community', 'community'], ['About', 'about']
+]
+
+const offerings = [
+  { icon: BookOpen, number: '01', title: 'The Clarion Journal', tag: 'RESEARCH & PERSPECTIVE', desc: 'A home for student-led research, case explainers, legal commentary and accessible public-interest writing.', link: 'journal', action: 'Explore the journal' },
+  { icon: Compass, number: '02', title: 'The Juris Guide', tag: 'LEARN WITH DIRECTION', desc: 'Build a foundation in legal concepts, institutions, rights and research through clear, structured learning paths.', link: 'guide', action: 'Find your starting point' },
+  { icon: Gavel, number: '03', title: 'The Practice Lab', tag: 'PUT IDEAS TO WORK', desc: 'Explore argument-building, issue spotting, moot court exercises and interactive legal reasoning challenges.', link: 'practice', action: 'Enter the lab' },
+  { icon: FileText, number: '04', title: 'Case Files', tag: 'CASES & CONTEXT', desc: 'Unpack legal questions through facts, issues, reasoning and outcomes. Learn to read beyond the headline.', link: 'cases', action: 'Browse case files' },
+  { icon: Network, number: '05', title: 'Community', tag: 'THINK TOGETHER', desc: 'Connect ideas, exchange perspectives and take part in student-led legal literacy and civic initiatives.', link: 'community', action: 'Meet the community' },
+  { icon: Globe2, number: '06', title: 'Know Your Rights', tag: 'LAW IN EVERYDAY LIFE', desc: 'Explore accessible explanations of rights, responsibilities and the institutions that shape daily life.', link: 'discover', action: 'Explore legal awareness' }
+]
+
+const principles = [
+  { icon: Search, title: 'Curiosity before certainty', text: 'Ask better questions. Look for context. Follow the evidence.' },
+  { icon: ShieldCheck, title: 'Integrity in every argument', text: 'Approach research with care, fairness and intellectual honesty.' },
+  { icon: Lightbulb, title: 'Clarity creates access', text: 'Make complex ideas understandable without making them simplistic.' }
+]
+
+function Brand({ onClick }) {
+  return <button className="brand" onClick={onClick} aria-label="Clarion home"><span className="brand-symbol"><Scale size={21} strokeWidth={1.7}/></span><span className="brand-word">CLARION<small>LEGAL SOCIETY</small></span></button>
+}
+
+function Header({ page, go }) {
+  const [open, setOpen] = useState(false)
+  const navigate = (id) => { go(id); setOpen(false) }
+  return <header className="site-header">
+    <div className="header-inner">
+      <Brand onClick={() => navigate('home')} />
+      <nav className="desktop-nav" aria-label="Main navigation">
+        {navItems.map(([label,id]) => <button key={id} className={page===id?'nav-link active':'nav-link'} onClick={()=>navigate(id)}>{label}</button>)}
+      </nav>
+      <button className="header-cta" onClick={()=>navigate('discover')}>Explore Clarion <ArrowUpRight size={15}/></button>
+      <button className="mobile-menu" onClick={()=>setOpen(!open)} aria-label={open?'Close menu':'Open menu'}>{open?<X/>:<Menu/>}</button>
+    </div>
+    {open && <nav className="mobile-nav">{navItems.map(([label,id])=><button key={id} onClick={()=>navigate(id)}>{label}<ChevronRight size={16}/></button>)}<button onClick={()=>navigate('discover')}>Explore Clarion <ArrowUpRight size={15}/></button></nav>}
+  </header>
+}
+
+function Home({ go }) {
+  return <>
+    <section className="hero">
+      <div className="hero-grid" aria-hidden="true"/>
+      <div className="hero-orb orb-a" aria-hidden="true"/><div className="hero-orb orb-b" aria-hidden="true"/>
+      <div className="hero-inner">
+        <div className="hero-copy">
+          <div className="eyebrow"><span className="status-dot"/> A YOUTH-LED LEGAL RESEARCH & AWARENESS ORGANISATION</div>
+          <h1>Law is more than<br/><em>a subject.</em><br/>It is a way to see<br/>the world.</h1>
+          <p className="hero-lede">A space for curious minds to explore law, sharpen their reasoning and understand the systems shaping society.</p>
+          <div className="hero-actions"><button className="button-primary" onClick={()=>go('discover')}>Start exploring <ArrowUpRight size={17}/></button><button className="button-quiet" onClick={()=>go('about')}>Discover our purpose <ArrowRight size={16}/></button></div>
+          <div className="hero-footnote"><span>01 / 07</span><i/><span>CLARITY IN THOUGHT. INTEGRITY IN JUSTICE.</span></div>
+        </div>
+        <div className="hero-art" aria-label="Abstract network representing legal research and reasoning">
+          <div className="art-grid"/>
+          <div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/>
+          <div className="art-core"><Scale size={43} strokeWidth={1.15}/><b>CLARION</b><small>LEGAL SOCIETY</small></div>
+          <div className="art-node node-one"><span>01 / RESEARCH</span><b>Evidence first</b><small>Explore the facts</small></div>
+          <div className="art-node node-two"><span>02 / REASON</span><b>Think critically</b><small>Question the argument</small></div>
+          <div className="art-node node-three"><span>03 / ACT</span><b>Learn together</b><small>Make ideas matter</small></div>
+          <div className="art-caption"><span className="status-dot"/> IDEAS IN MOTION <small>STUDENT-LED</small></div>
+        </div>
+      </div>
+      <button className="scroll-cue" onClick={()=>document.getElementById('discover')?.scrollIntoView({behavior:'smooth'})}><span>SCROLL TO EXPLORE</span><ArrowDown size={15}/></button>
+    </section>
+    <section className="signal-row"><div className="signal"><span>01</span><BookOpen/><div><b>Research</b><small>Read with context</small></div></div><div className="signal"><span>02</span><Scale/><div><b>Reasoning</b><small>Build better arguments</small></div></div><div className="signal"><span>03</span><Network/><div><b>Community</b><small>Grow ideas together</small></div></div><button onClick={()=>go('practice')}>Explore the platform <ArrowUpRight size={16}/></button></section>
+    <section className="section offerings-section" id="discover">
+      <div className="section-heading"><div><div className="eyebrow dark"><span className="section-index">01</span> THE CLARION ECOSYSTEM</div><h2>One idea.<br/><em>Many ways</em> to explore.</h2></div><p>Move between research, learning and practice. Follow a question wherever it leads.</p></div>
+      <div className="offer-grid">{offerings.map((item)=><OfferingCard key={item.number} item={item} go={go}/>)}</div>
+    </section>
+    <section className="manifesto"><div className="manifesto-mark"><Scale size={30}/><span>CLARION / PRINCIPLES</span></div><div className="manifesto-content"><div className="eyebrow"><span className="status-dot"/> WHAT GUIDES US</div><h2>Clarity in thought.<br/><em>Integrity in justice.</em></h2><p className="manifesto-lede">We believe legal understanding should be thoughtful, accessible and open to everyone willing to ask questions.</p><div className="principle-grid">{principles.map(({icon:Icon,title,text},i)=><div className="principle" key={title}><span>0{i+1}</span><Icon/><b>{title}</b><p>{text}</p></div>)}</div></div></section>
+    <section className="closing-cta"><div><div className="eyebrow dark"><span className="section-index">02</span> YOUR NEXT QUESTION STARTS HERE</div><h2>Curiosity is a<br/><em>good place to begin.</em></h2></div><button className="button-primary" onClick={()=>go('guide')}>Find your path <ArrowUpRight size={17}/></button></section>
+  </>
+}
+
+function OfferingCard({item,go}) {
+  const Icon=item.icon
+  return <button className="offer-card" onClick={()=>go(item.link)}><div className="offer-top"><span>{item.number}</span><Icon size={22}/><ArrowUpRight className="offer-arrow" size={18}/></div><div className="offer-tag">{item.tag}</div><h3>{item.title}</h3><p>{item.desc}</p><div className="offer-link">{item.action}<ArrowRight size={15}/></div></button>
+}
+
+const pageContent = {
+  discover:{num:'01',kicker:'EXPLORE THE IDEAS',title:'Start with a question.',emphasis:'Follow it further.',intro:'Clarion brings legal research, learning and practical reasoning into one connected space.',blocks:[['Legal awareness','Understand rights, responsibilities and the institutions around us.'],['Research and writing','Explore how to investigate a question, evaluate sources and communicate an argument.'],['Critical thinking','Look at the facts, identify assumptions and consider more than one perspective.']]},
+  journal:{num:'02',kicker:'THE CLARION JOURNAL',title:'Research with purpose.',emphasis:'Write with clarity.',intro:'A student-led publication space for research, case explainers, commentary and accessible legal awareness.',blocks:[['Research articles','Long-form explorations of legal questions and public issues.'],['Case explainers','Understand the facts, legal questions, reasoning and wider significance of cases.'],['Perspectives','Thoughtful student commentary grounded in evidence and context.']]},
+  guide:{num:'03',kicker:'THE JURIS GUIDE',title:'Build your foundation.',emphasis:'One concept at a time.',intro:'A structured starting point for learners exploring law, legal institutions and the craft of legal research.',blocks:[['Foundations of law','Explore legal systems, sources of law and core concepts.'],['Rights and institutions','Understand how institutions work and how rights are protected.'],['Research skills','Learn to read judgments, assess sources and develop clear arguments.']]},
+  practice:{num:'04',kicker:'THE PRACTICE LAB',title:'Move from knowing.',emphasis:'To reasoning.',intro:'A place to test ideas, practise structured thinking and learn by working through legal-style problems.',blocks:[['Spot the Trap','Practise identifying ambiguity, risk and important details in everyday agreements.'],['Objection','Explore the structure of a persuasive argument and respond to a counterpoint.'],['Moot court','Develop research, written submissions and oral advocacy skills.']]},
+  cases:{num:'05',kicker:'CASE FILES',title:'Look beyond the headline.',emphasis:'Understand the reasoning.',intro:'Explore legal questions through context, facts, issues and judicial reasoning. Each case is an opportunity to ask better questions.',blocks:[['The context','Understand the events and background that brought a dispute forward.'],['The legal questions','Identify the issues the court needed to consider.'],['The reasoning','Examine how principles and arguments shaped the outcome.']]},
+  community:{num:'06',kicker:'THE CLARION COMMUNITY',title:'Better questions.',emphasis:'Stronger together.',intro:'A student-centred space for exchanging ideas, learning collaboratively and building legal awareness projects.',blocks:[['Discussions','Share perspectives and engage thoughtfully with different arguments.'],['Community projects','Collaborate on accessible legal literacy and civic awareness initiatives.'],['Student contributions','Bring research, questions and ideas into the wider Clarion conversation.']]},
+  about:{num:'07',kicker:'ABOUT CLARION',title:'A space to think.',emphasis:'A reason to act.',intro:'Clarion Legal Society is a youth-led legal research and awareness organisation built around curiosity, clarity and integrity.',blocks:[['Our purpose','Make legal understanding more approachable and encourage thoughtful engagement with the world.'],['Our approach','Combine accessible learning, careful research, practical exercises and student collaboration.'],['Our values','Intellectual honesty, evidence-led thinking, respect and clarity.']]}
+}
+
+function Interior({page,go}) {
+  const data=pageContent[page]||pageContent.discover
+  return <main className="interior">
+    <section className="interior-hero"><div className="interior-orb"/><div className="eyebrow"><span className="status-dot"/>{data.kicker}</div><div className="interior-title-row"><div><div className="page-number">{data.num} / 07</div><h1>{data.title}<br/><em>{data.emphasis}</em></h1></div><p>{data.intro}</p></div><div className="interior-rule"><span/><span>CLARION LEGAL SOCIETY</span><span/></div></section>
+    <section className="interior-body"><div className="eyebrow dark"><span className="section-index">EXPLORE</span> WHAT YOU'LL FIND</div><div className="interior-grid">{data.blocks.map(([title,desc],i)=><article className="interior-card" key={title}><span>0{i+1}</span><ArrowUpRight size={18}/><h2>{title}</h2><p>{desc}</p></article>)}</div><div className="note-panel"><Sparkles size={18}/><p><b>Content is being developed.</b><br/>This space will grow with carefully researched and reviewed student contributions. No placeholder articles or fictional case studies are presented as real material.</p></div><button className="back-link" onClick={()=>go('home')}><ArrowRight size={16}/> Back to the Clarion homepage</button></section>
+  </main>
+}
+
+function Footer({go}) {
+  return <footer className="footer"><div className="footer-top"><div><Brand onClick={()=>go('home')}/><p>A youth-led space for legal research,<br/>awareness and thoughtful action.</p></div><div className="footer-links"><div><b>EXPLORE</b>{navItems.slice(0,4).map(([label,id])=><button key={id} onClick={()=>go(id)}>{label}</button>)}</div><div><b>CLARION</b>{navItems.slice(4).map(([label,id])=><button key={id} onClick={()=>go(id)}>{label}</button>)}</div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} CLARION LEGAL SOCIETY</span><span>CLARITY IN THOUGHT. INTEGRITY IN JUSTICE.</span><span>EDUCATIONAL RESOURCE · NOT LEGAL ADVICE</span></div></footer>
+}
+
+export default function App() {
+  const [page,setPage]=useState('home')
+  const go=(id)=>{setPage(id);window.scrollTo({top:0,behavior:'smooth'})}
+  return <div className="app"><Header page={page} go={go}/>{page==='home'?<Home go={go}/>:<Interior page={page} go={go}/>}<Footer go={go}/></div>
+}
