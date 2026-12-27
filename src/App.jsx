@@ -116,6 +116,87 @@ function SpotTheTrap() {
   </section>
 }
 
+const guideModules = [
+  {
+    id: 'foundations', number: '01', title: 'Foundations of law', level: 'START HERE',
+    summary: 'Understand what law is, why societies create it and how legal rules are organised.',
+    lessons: [
+      ['What is law?', 'Explore how laws create shared rules, protect interests, resolve disputes and set limits on public power.', 'How is a legal rule different from a social custom?'],
+      ['Sources of law', 'An introduction to constitutions, legislation, delegated rules, judicial decisions and other recognised sources.', 'Why does the source of a rule matter when you are researching it?'],
+      ['Civil and criminal law', 'Compare the broad purposes of civil disputes and criminal proceedings, without treating every disagreement as a crime.', 'Who brings a civil claim, and who prosecutes a criminal case?']
+    ]
+  },
+  {
+    id: 'constitution', number: '02', title: 'The Indian Constitution', level: 'CORE KNOWLEDGE',
+    summary: 'Meet the constitutional framework that structures public institutions and protects rights.',
+    lessons: [
+      ['The Preamble', 'Read the Preamble as an introduction to the Constitution’s values and objectives.', 'Choose one constitutional value and explain what it could mean in public life.'],
+      ['Fundamental Rights', 'An overview of the rights in Part III and the idea that public power is subject to constitutional limits.', 'Why might a right need a remedy as well as recognition?'],
+      ['Directive Principles & duties', 'Understand the role of Directive Principles of State Policy and Fundamental Duties in the constitutional framework.', 'How can guiding principles influence public policy?']
+    ]
+  },
+  {
+    id: 'institutions', number: '03', title: 'Institutions & justice', level: 'HOW THE SYSTEM WORKS',
+    summary: 'Explore the roles of legislatures, executives, courts and the wider justice system.',
+    lessons: [
+      ['Separation of powers', 'Learn why law-making, administration and adjudication are distributed across institutions.', 'What risks arise when too much power is concentrated in one place?'],
+      ['The court structure', 'A beginner’s map of the Supreme Court, High Courts and subordinate courts in India.', 'Why are appeals and different court levels important?'],
+      ['How a case moves', 'A high-level overview of how disputes can reach courts and why procedure matters.', 'Why should a case summary distinguish allegations from findings?']
+    ]
+  },
+  {
+    id: 'research', number: '04', title: 'Legal research skills', level: 'BUILD YOUR METHOD',
+    summary: 'Develop habits for reading legal sources, checking claims and communicating clearly.',
+    lessons: [
+      ['Read a judgment', 'Identify the court, date, material facts, issues, reasoning and final decision in a judgment.', 'Can you separate the court’s reasoning from a party’s argument?'],
+      ['Check your sources', 'Prioritise primary legal materials, verify dates and courts, and use commentary as context rather than proof.', 'What would make a source authoritative for a particular legal claim?'],
+      ['Build an argument', 'Make a focused claim, support it with reliable authority, address a counterargument and reach a reasoned conclusion.', 'What evidence could change your initial view?']
+    ]
+  }
+]
+
+function JurisGuide() {
+  const [activeModule, setActiveModule] = useState('foundations')
+  const [activeLesson, setActiveLesson] = useState(0)
+  const [completed, setCompleted] = useState([])
+  const module = guideModules.find(item => item.id === activeModule) || guideModules[0]
+  const lessonKey = (lessonIndex) => module.id + ':' + lessonIndex
+  const doneCount = completed.length
+  const totalLessons = guideModules.reduce((total, item) => total + item.lessons.length, 0)
+  const lesson = module.lessons[activeLesson]
+
+  const chooseModule = (id) => { setActiveModule(id); setActiveLesson(0) }
+  const toggleComplete = () => {
+    const key = lessonKey(activeLesson)
+    setCompleted(current => current.includes(key) ? current.filter(item => item !== key) : [...current, key])
+  }
+
+  return <section className="juris-guide">
+    <div className="guide-intro-row">
+      <div><div className="eyebrow dark"><span className="section-index">THE LEARNING PATH</span> FOUR FOUNDATIONAL MODULES</div><h2>Learn the law.<br/><em>Learn how to think.</em></h2><p>Work through short lessons in any order. Each lesson introduces a concept, then gives you a question to consider.</p></div>
+      <div className="guide-progress"><span>YOUR LEARNING CHECKLIST</span><b>{doneCount}<small> / {totalLessons}</small></b><div className="guide-progress-track"><i style={{width: (doneCount / totalLessons * 100) + '%'}}/></div><small>Lessons marked complete on this visit</small></div>
+    </div>
+    <div className="guide-workspace">
+      <aside className="guide-modules" aria-label="Learning modules">
+        {guideModules.map(item => <button key={item.id} className={activeModule === item.id ? 'guide-module active' : 'guide-module'} onClick={() => chooseModule(item.id)}>
+          <span>{item.number}</span><div><b>{item.title}</b><small>{item.level}</small></div><ChevronRight size={17}/>
+        </button>)}
+      </aside>
+      <div className="guide-learning-panel">
+        <div className="guide-module-heading"><span>{module.number} / 04 · {module.level}</span><h3>{module.title}</h3><p>{module.summary}</p></div>
+        <div className="guide-lesson-list">
+          {module.lessons.map(([title, description, prompt], index) => <button key={title} className={activeLesson === index ? 'guide-lesson active' : 'guide-lesson'} onClick={() => setActiveLesson(index)} aria-expanded={activeLesson === index}>
+            <span className="guide-lesson-number">{String(index + 1).padStart(2, '0')}</span><span className="guide-lesson-name">{title}</span><span className={completed.includes(lessonKey(index)) ? 'guide-lesson-state done' : 'guide-lesson-state'}>{completed.includes(lessonKey(index)) ? 'DONE' : activeLesson === index ? 'OPEN' : '+'}</span>
+            {activeLesson === index && <span className="guide-lesson-detail"><span>{description}</span><span className="guide-question"><b>THINK ABOUT IT</b>{prompt}</span></span>}
+          </button>)}
+        </div>
+        <div className="guide-lesson-actions"><span>{completed.includes(lessonKey(activeLesson)) ? 'You marked this lesson complete.' : 'Take a moment to reflect on the question.'}</span><button onClick={toggleComplete}>{completed.includes(lessonKey(activeLesson)) ? 'Undo completion' : 'Mark lesson complete'} <ArrowRight size={15}/></button></div>
+      </div>
+    </div>
+    <p className="exercise-disclaimer">The Juris Guide is an introductory educational resource, not legal advice. Constitutional and legal materials can change; verify current law using official sources when researching a specific issue.</p>
+  </section>
+}
+
 function CaseFileFramework() {
   const sections = [
     { number: '01', title: 'Background & context', detail: 'Set out the relevant events, parties and procedural history. Separate established facts from disputed claims.' },
@@ -146,7 +227,7 @@ function Interior({page,go}) {
   const data=pageContent[page]||pageContent.discover
   return <main className="interior">
     <section className="interior-hero"><div className="interior-orb"/><div className="eyebrow"><span className="status-dot"/>{data.kicker}</div><div className="interior-title-row"><div><div className="page-number">{data.num} / 07</div><h1>{data.title}<br/><em>{data.emphasis}</em></h1></div><p>{data.intro}</p></div><div className="interior-rule"><span/><span>CLARION LEGAL SOCIETY</span><span/></div></section>
-    <section className="interior-body"><div className="eyebrow dark"><span className="section-index">EXPLORE</span> WHAT YOU'LL FIND</div>{page==='practice' && <SpotTheTrap/>}{page==='cases' && <CaseFileFramework/>}<div className="interior-grid">{data.blocks.map(([title,desc],i)=><article className="interior-card" key={title}><span>0{i+1}</span><ArrowUpRight size={18}/><h2>{title}</h2><p>{desc}</p></article>)}</div><div className="note-panel"><Sparkles size={18}/><p><b>Content is being developed.</b><br/>This space will grow with carefully researched and reviewed student contributions. No placeholder articles or fictional case studies are presented as real material.</p></div><button className="back-link" onClick={()=>go('home')}><ArrowRight size={16}/> Back to the Clarion homepage</button></section>
+    <section className="interior-body"><div className="eyebrow dark"><span className="section-index">EXPLORE</span> WHAT YOU'LL FIND</div>{page==='guide' && <JurisGuide/>}{page==='practice' && <SpotTheTrap/>}{page==='cases' && <CaseFileFramework/>}<div className="interior-grid">{data.blocks.map(([title,desc],i)=><article className="interior-card" key={title}><span>0{i+1}</span><ArrowUpRight size={18}/><h2>{title}</h2><p>{desc}</p></article>)}</div><div className="note-panel"><Sparkles size={18}/><p><b>Content is being developed.</b><br/>This space will grow with carefully researched and reviewed student contributions. No placeholder articles or fictional case studies are presented as real material.</p></div><button className="back-link" onClick={()=>go('home')}><ArrowRight size={16}/> Back to the Clarion homepage</button></section>
   </main>
 }
 
